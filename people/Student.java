@@ -16,6 +16,7 @@ public class Student extends Person {
         this.studentNumber = studentNumber;
     }
 
+    @Override
     public String toString() {
         return "Student---\n" + super.toString() + "\nStudent Number: " + getStudentNumber();
     }

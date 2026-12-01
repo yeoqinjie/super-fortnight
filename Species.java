@@ -47,11 +47,17 @@ public class Species {
         return growthRate;
     }
 
-    public boolean equals(Species otherObject) {
-        if (otherObject.population == population &&
-            otherObject.growthRate == growthRate &&
-            otherObject.species.equalsIgnoreCase(species))
-            return true;
-        return false;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Species other)) return false;
+        return other.population == population &&
+               other.growthRate == growthRate &&
+               other.species.equalsIgnoreCase(species);
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(species.toLowerCase(), population, growthRate);
     }
 }

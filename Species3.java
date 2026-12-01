@@ -53,13 +53,18 @@ public class Species3 {
         setSpeciesName(speciesName);
     }
 
-    public boolean equals(Species3 obj) {
-        if (this.growthRate == obj.getGrowthRate() &&
-            this.population == obj.getPopulation() &&
-            this.speciesName.equalsIgnoreCase(obj.getSpeciesName())
-        )
-            return true;
-        return false;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Species3 other)) return false;
+        return growthRate == other.getGrowthRate() &&
+               population == other.getPopulation() &&
+               speciesName.equalsIgnoreCase(other.getSpeciesName());
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(speciesName.toLowerCase(), population, growthRate);
     }
 
     // This is not the official method 

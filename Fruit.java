@@ -1,19 +1,22 @@
-public class Fruit implements Comparable {
+public class Fruit implements Comparable<Fruit> {
     private String name;
 
-    // Need to implement the method compareTo
-    public int compareTo(Object o) {
-        if ((o != null) && (o instanceof Fruit)) {
-            Fruit otherFruit = (Fruit) o;
-            if (name.length() > otherFruit.name.length()) {
-                return 1;
-            } else if (name.length() < otherFruit.name.length()) {
-                return -1;
-            } else {
-                return 0;
-            }
-        }
-        
-        return -1;
+    public Fruit(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    // Compare fruits by the length of their names
+    @Override
+    public int compareTo(Fruit other) {
+        return Integer.compare(name.length(), other.name.length());
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }

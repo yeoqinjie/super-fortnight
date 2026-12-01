@@ -16,6 +16,7 @@ public class Admin extends Person {
         this.role = role;
     }
 
+    @Override
     public String toString() {
         return "Admin---\n" + super.toString() + "\nRole: " + getRole();
     }

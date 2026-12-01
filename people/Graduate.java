@@ -16,6 +16,7 @@ public class Graduate extends Student {
         this.course = course;
     }
 
+    @Override
     public String toString() {
         return "Graduate---\n" + super.toString() + "\nCourse: " + getCourse();
     }
