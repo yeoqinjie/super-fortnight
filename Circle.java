@@ -2,11 +2,11 @@ public class Circle implements Measureable {
     private int radius;
 
     public double getArea() {
-        return radius * radius * 3.1412;
+        return Math.PI * radius * radius;
     }
 
     public double getPerimeter() {
-        return 2 * 3.1412 * radius;
+        return 2 * Math.PI * radius;
     }
 
     public int getRadius() {

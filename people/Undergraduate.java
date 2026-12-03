@@ -16,6 +16,7 @@ public class Undergraduate extends Student {
         this.level = level;
     }
 
+    @Override
     public String toString() {
         return "Undergraduate---\n" + super.toString() + "\nLevel: " + getLevel();
     }

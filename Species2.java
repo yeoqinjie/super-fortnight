@@ -39,19 +39,24 @@ public class Species2 {
         return (int) (population + population * growthRate * years / 100);
     }
 
+    @Override
     public String toString() {
         return "Species: " + species + "\n" +
                "Population: " + population + "\n" +
                "Growth Rate: " + growthRate;
     }
 
-    public boolean equals(Species2 obj) {
-        if (species.equals(obj.getSpecies()) &&
-            population == obj.getPopulation() &&
-            growthRate == obj.getGrowthRate()) {
-            return true;
-        } 
-        
-        return false;
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Species2 other)) return false;
+        return species.equals(other.getSpecies()) &&
+               population == other.getPopulation() &&
+               growthRate == other.getGrowthRate();
+    }
+
+    @Override
+    public int hashCode() {
+        return java.util.Objects.hash(species, population, growthRate);
     }
 }   

@@ -52,6 +52,7 @@ public class Pet {
     }
 
     // toString is the default output method
+    @Override
     public String toString() {
         return "Name: " + getName() + "\nAge: " + getAge() + "\nWeight: " + getWeight() + "\n\n";
     }

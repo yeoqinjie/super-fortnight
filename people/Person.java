@@ -34,6 +34,7 @@ public class Person {
         this.contactNumber = contactNumber;
     }
 
+    @Override
     public String toString() {
         return "Name:" + getName();
     }
